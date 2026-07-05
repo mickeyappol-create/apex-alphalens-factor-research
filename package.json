@@ -1,0 +1,16 @@
+{
+  "name": "apex-alphalens-factor-research",
+  "version": "0.1.0",
+  "description": "TS reimplementation of selected OSS alphalens-reloaded 0.4.5 factor research routines.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "generate:vectors": "python scripts/generate_vectors.py",
+    "test": "npm run build && node dist/test/verify.js"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3"
+  }
+}
