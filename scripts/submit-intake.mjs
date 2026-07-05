@@ -48,7 +48,7 @@ async function signedPost(path, body, intent) {
 
 const bodyPath = process.argv[2] ?? "intake-body.json";
 const outPath = process.argv[3] ?? "intake-response.json";
-const body = JSON.parse(readFileSync(bodyPath, "utf8"));
+const body = JSON.parse(readFileSync(bodyPath, "utf8").replace(/^\uFEFF/, ""));
 const result = await signedPost("/v1/cards/intake", body, "register");
 writeFileSync(outPath, JSON.stringify(result, null, 2) + "\n");
 console.log(`status ${result.status}`);
